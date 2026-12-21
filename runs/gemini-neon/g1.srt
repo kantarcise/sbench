@@ -1,0 +1,93 @@
+1
+00:00,000 --> 00:03,800
+GPT 6.2 Astra bir önceki modele göre
+6.3 Astra'nın skorları, performansı,
+
+2
+00:03,800 --> 00:07,200
+yaptığı işte başarısı daha yüksek olmasına
+rağmen neredeyse aynı fiyatlarda kalıyor
+
+3
+00:07,200 --> 00:11,000
+kullanım senaryosunda. Ve bunu mesela
+Anthropic'in Fable 5.2 ile
+
+4
+00:11,000 --> 00:15,500
+karşılaştırdığınızda arada devasa bir
+fark var. Yani OpenAI'ın
+
+5
+00:15,500 --> 00:20,000
+daha zeki modelleri daha da ucuza sunma
+stratejisi işe yarıyormuş gibi görünüyor.
+
+6
+00:20,000 --> 00:24,200
+Bunu gösterirken o bahsettiğim aslında
+grafiğin OpenAI tarafındaki bir
+
+7
+00:24,200 --> 00:28,000
+videosundan direkt örnek verebilirim.
+Mesela Fable 5.2 ile karşılaştırıldığında
+
+8
+00:28,000 --> 00:32,500
+görev başına %90, Opus 5.5'le
+karşılaştığında %69
+
+9
+00:32,500 --> 00:36,800
+daha uygun fiyatlı çalışabildiğini ve daha
+yüksek performans gösterdiğini
+
+10
+00:36,800 --> 00:40,500
+paylaşmışlar. Buna ek olarak daha heyecan
+verici belki bir nokta,
+
+11
+00:40,500 --> 00:45,000
+bu modelin doğal olarak video ve ses
+işleyebilmesi. Yani şöyle, mesela
+
+12
+00:45,000 --> 00:49,500
+herhangi bir videoyu analiz etmesi için
+ChatGPT'ye verdiğinizde, özellikle
+
+13
+00:49,500 --> 00:54,000
+bilgisayarda, bilgisayarınızda var olan
+araçları kullanma yoluna gidebiliyordu.
+
+14
+00:54,000 --> 00:58,500
+Yani görseli küçük, videoyu küçük
+parçalara ayırıp içinden görseller seçip,
+
+15
+00:58,500 --> 01:03,000
+videonun içeriğini, transkriptini çıkarıp
+videoyu öyle anlamlandırıp sizin
+
+16
+01:03,000 --> 01:07,500
+yapmak istediğiniz işi ona göre yaptığı
+senaryolar oluyordu. Şu anda bu model
+
+17
+01:07,500 --> 01:12,000
+doğal olarak video ve ses içeriği
+alabiliyor ve çıkarabiliyor.
+
+18
+01:12,000 --> 01:16,500
+Burada bir örnek var yaptıkları,
+verdikleri. İşte bir yapay zekâyla
+
+19
+01:16,500 --> 01:20,000
+oluşturulmuş bir tenis rallisi videosu.

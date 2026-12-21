@@ -1,0 +1,10 @@
+Kaydı inceleyip yazıya dökmek için önce dosyayı ve ortamdaki konuşma tanıma imkânlarını kontrol ediyorum.
+
+Kaydı yazıya dökemedim, bu yüzden SRT üretmiyorum.
+
+Ses içeriğini doğrudan dinleyemiyorum. Dosyanın süresini ve biçimini okuyabildim: 1 dakika 33 saniye, MP3, 48 kHz stereo. Konuşma tanıma modeli de bu ortamda yok, ağ erişimi de model indirmeye izin vermiyor. Duymadığım sözleri tahminle yazmam, sessizlik ya da belirsiz yerler için de metin uydurmam doğru olmaz. Bu yüzden zamanlı bir transkript çıkaramıyorum.
+
+İki yol önerebilirim:
+
+1. **Kaydı kendi ortamında Whisper ile çözmek.** `whisper g1-ses-90s.mp3 --language tr --model large-v3 --output_format srt` komutu zaman damgalı SRT verir. Çıktıyı buraya yapıştırırsan teknik adları, sayıları ve konuşmacı düzeltmelerini kontrol eder, Türkçe yazım kurallarına göre düzeltir, satır sınırlarını (en fazla 2 satır, satır başına en fazla 42 karakter) ve zaman damgalarının çakışmamasını sağlarım.
+2. **Metni kendin yazıp ya da yapıştırıp süreleri vermek.** Söz ve yaklaşık zamanlar elindeyse bunları kurallara uygun SRT'ye çeviririm.

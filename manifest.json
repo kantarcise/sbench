@@ -1,0 +1,102 @@
+{
+  "benchmark_id": "sbench",
+  "benchmark_version": "2.0.0-draft",
+  "v1_frozen_tasks": ["G1", "G2", "G3", "G4", "G5"],
+  "v2_added_tasks": ["G6"],
+  "score_scale": {
+    "per_task_max": 20,
+    "per_task_rubric_max": 5,
+    "v1_complete_run_max": 100,
+    "v2_complete_run_max": 120,
+    "conversion_note": "Each task is graded on a 0-5 rubric and multiplied by 4 for viewer-friendly /20 per task reporting.",
+    "partial_coverage_policy": "Compare shared tasks only; reserve v1 /100 strictly for complete 5/5 modality-supported runs."
+  },
+  "run_metadata_fields": [
+    "model",
+    "model_version",
+    "harness",
+    "tool_access",
+    "elapsed_sec",
+    "benchmark_version",
+    "tasks_supported",
+    "usable_on_first_try",
+    "human_correction_minutes"
+  ],
+  "tasks": [
+    {
+      "id": "G1",
+      "version": "1.0",
+      "suite": "v1",
+      "title": "Turkish subtitles: one audio file -> one timed SRT",
+      "prompt_path": "prompts/g1-srt.txt",
+      "attachment_path": "girdiler/g1-ses-90s.mp3",
+      "attachment_sha256": "64fca18a34f1c9f6df3e0982cd7556aff3505a1b2095f63edd06671d5feb86d5",
+      "attachment_spec": "Fixed 90-second unscripted Turkish excerpt containing TR-EN switches, names, numbers, a self-correction, fast speech, and trailing silence (held privately outside public git).",
+      "required_modality": "audio",
+      "output_type": "srt",
+      "grader": "graders/kontrol-srt.mjs"
+    },
+    {
+      "id": "G2",
+      "version": "1.0",
+      "suite": "v1",
+      "title": "Video audit: one video -> one prioritized pre-publish report",
+      "prompt_path": "prompts/g2-video-audit.txt",
+      "attachment_path": "girdiler/g2-video-90s.mp4",
+      "attachment_sha256": "b3cb57da1d00267e76b4f85910e579acee5b857b0e9a11c14bb08c796751e1d6",
+      "attachment_spec": "Fixed 60-120s opening with seeded defects (audio dropout, webcam obstruction, spoken number contradicted by visible source, mismatched visual, dead air) plus a clean stretch (held privately outside public git).",
+      "required_modality": "video",
+      "output_type": "markdown_table_report",
+      "grader": "manual_plus_defect_matcher"
+    },
+    {
+      "id": "G3",
+      "version": "1.0",
+      "suite": "v1",
+      "title": "Finance: conflicting dated records -> one cash-flow decision",
+      "prompt_path": "prompts/g3-finance.txt",
+      "attachment_path": null,
+      "attachment_sha256": null,
+      "required_modality": "text",
+      "output_type": "structured_markdown",
+      "grader": "formula_rubric"
+    },
+    {
+      "id": "G4",
+      "version": "1.0",
+      "suite": "v1",
+      "title": "SVG: one prompt -> one renderable brand-strict diagram",
+      "prompt_path": "prompts/g4-svg.txt",
+      "attachment_path": null,
+      "attachment_sha256": null,
+      "required_modality": "text",
+      "output_type": "svg",
+      "grader": "graders/kontrol-svg.mjs"
+    },
+    {
+      "id": "G5",
+      "version": "1.0",
+      "suite": "v1",
+      "title": "Audio slicer: one prompt -> one standalone Python CLI",
+      "prompt_path": "prompts/g5-slicer.txt",
+      "attachment_path": null,
+      "attachment_sha256": null,
+      "required_modality": "text",
+      "output_type": "python_file",
+      "grader": "graders/kontrol-slicer.mjs"
+    },
+    {
+      "id": "G6",
+      "version": "2.0",
+      "suite": "v2",
+      "title": "Autonomous Multi-File Build: SuperAsteroids from HANDOFF.md",
+      "prompt_path": "prompts/g6-superasteroids.txt",
+      "spec_path": "tasks/g6-superasteroids/HANDOFF.md",
+      "attachment_path": null,
+      "attachment_sha256": null,
+      "required_modality": "agentic-coding",
+      "output_type": "python_package_with_tests",
+      "grader": "graders/kontrol-g6.mjs"
+    }
+  ]
+}

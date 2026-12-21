@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<rect x="0" y="0" width="1280" height="720" fill="#000000"/>
+
+<g fill="#2A2A2A" stroke="#FFD700" stroke-width="3" stroke-linejoin="round">
+<path d="M110 116 V106 H160 L172 116 H360 V190 H110 Z"/>
+<path d="M110 226 V216 H160 L172 226 H360 V300 H110 Z"/>
+<path d="M110 336 V326 H160 L172 336 H360 V410 H110 Z"/>
+</g>
+<g stroke="#F5F5F5" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M135 140 H335 M135 156 H335 M135 172 H260"/>
+<path d="M135 250 H335 M135 266 H335 M135 282 H260"/>
+<path d="M135 360 H335 M135 376 H335 M135 392 H260"/>
+</g>
+
+<path d="M360 145 H415 M360 255 H415 M360 365 H415 M415 145 V365 M415 255 H470" fill="none" stroke="#555555" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+<g stroke="#555555" stroke-width="2" stroke-dasharray="8 8" fill="none">
+<path d="M470 70 V170 M470 340 V440"/>
+<path d="M540 70 V170 M540 340 V440"/>
+<path d="M610 70 V170 M610 340 V440"/>
+</g>
+
+<polygon points="470,255 505,195 575,195 610,255 575,315 505,315" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="501.5,255 520.75,222 559.25,222 578.5,255 559.25,288 520.75,288" fill="none" stroke="#2A2A2A" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="540" cy="255" r="14" fill="#2A2A2A"/>
+
+<path d="M610 255 H665 M665 145 V365 M665 145 H720 M665 255 H720 M665 365 H720" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter"/>
+
+<g fill="#2A2A2A" stroke="#555555" stroke-width="2">
+<rect x="720" y="100" width="400" height="90" rx="14"/>
+<rect x="720" y="210" width="400" height="90" rx="14"/>
+<rect x="720" y="320" width="400" height="90" rx="14"/>
+</g>
+
+<g stroke="#FFD700" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M786 133 V157"/>
+<path d="M802 121 V169"/>
+<path d="M818 109 V181"/>
+<path d="M834 121 V169"/>
+<path d="M850 113 V177"/>
+<path d="M866 131 V159"/>
+</g>
+<rect x="946" y="120" width="64" height="50" rx="8" fill="none" stroke="#F5F5F5" stroke-width="4"/>
+<polygon points="1022,145 1056,125 1056,165" fill="#F5F5F5"/>
+<polygon points="968,133 968,157 988,145" fill="#FFD700"/>
+
+<rect x="870" y="227" width="100" height="56" rx="8" fill="none" stroke="#F5F5F5" stroke-width="4"/>
+<polyline points="890,245 910,255 890,265" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M925 268 H950" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="round"/>
+
+<circle cx="860" cy="360" r="22" fill="none" stroke="#F5F5F5" stroke-width="5"/>
+<path d="M876 376 L896 396" fill="none" stroke="#F5F5F5" stroke-width="6" stroke-linecap="round"/>
+<path d="M980 335 L1010 345 V370 Q1010 392 980 402 Q950 392 950 370 V345 Z" fill="none" stroke="#FFD700" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="966,368 976,378 994,356" fill="none" stroke="#F5F5F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

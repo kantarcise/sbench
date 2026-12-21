@@ -1,0 +1,13 @@
+# Private evaluator keys and personal media inputs (never publish to avoid contamination)
+degerlendirici/
+girdiler/
+anahtar-ve-rubrik.md
+*.anahtar.json
+kor-galeri.html
+
+# OS & local tooling
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+*.pyc

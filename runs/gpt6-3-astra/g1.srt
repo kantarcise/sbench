@@ -1,0 +1,152 @@
+1
+00:00:00,400 --> 00:00:03,120
+GPT-6.2 Astra, bir önceki modele göre
+
+2
+00:00:03,120 --> 00:00:05,920
+6.3 Astra'nın skorları, performansı,
+
+3
+00:00:05,920 --> 00:00:08,800
+yaptığı işte başarısı daha yüksek
+olmasına rağmen
+
+4
+00:00:09,200 --> 00:00:10,560
+neredeyse aynı
+
+5
+00:00:11,600 --> 00:00:14,160
+fiyatlarda kalıyor
+kullanım senaryosunda.
+
+6
+00:00:14,400 --> 00:00:17,360
+Ve bunu mesela Anthropic'in
+Fable 5.2 ile
+
+7
+00:00:17,360 --> 00:00:19,840
+karşılaştırdığınızda arada
+devasa bir fark var.
+
+8
+00:00:20,160 --> 00:00:21,040
+Yani OpenAI'ın
+
+9
+00:00:22,240 --> 00:00:25,680
+daha zeki modelleri daha da
+ucuza sunma stratejisi
+
+10
+00:00:26,000 --> 00:00:27,360
+işe yarıyormuş gibi görünüyor.
+
+11
+00:00:27,600 --> 00:00:28,480
+Bunu gösterirken
+
+12
+00:00:28,960 --> 00:00:31,280
+o bahsettiğim aslında grafiğin
+
+13
+00:00:31,600 --> 00:00:34,240
+OpenAI tarafındaki bir videosundan
+direkt örnek verebilirim.
+
+14
+00:00:34,240 --> 00:00:37,120
+Mesela Fable 5.2'de...
+ile karşılaştırıldığında
+
+15
+00:00:37,120 --> 00:00:38,560
+görev başına %90,
+
+16
+00:00:39,040 --> 00:00:41,600
+Opus 5.5'le karşılaştırıldığında %69
+
+17
+00:00:41,760 --> 00:00:43,200
+daha uygun fiyatlı
+
+18
+00:00:43,840 --> 00:00:47,280
+çalışabildiğini ve daha yüksek
+performans gösterdiğini paylaşmışlar.
+
+19
+00:00:48,160 --> 00:00:51,040
+Buna ek olarak daha heyecan verici
+belki bir nokta,
+
+20
+00:00:51,440 --> 00:00:53,280
+bu modelin doğal olarak
+
+21
+00:00:53,760 --> 00:00:55,760
+video ve ses işleyebilmesi.
+
+22
+00:00:56,000 --> 00:00:58,400
+Yani şöyle, mesela herhangi bir videoyu
+
+23
+00:00:59,040 --> 00:01:01,440
+analiz etmesi için ChatGPT'ye
+verdiğinizde,
+
+24
+00:01:01,600 --> 00:01:02,720
+özellikle bilgisayarda,
+
+25
+00:01:03,200 --> 00:01:06,160
+bilgisayarınızda var olan araçları
+kullanma yoluna gidebiliyordu.
+
+26
+00:01:06,160 --> 00:01:07,120
+Yani görseli küçük...
+
+27
+00:01:07,360 --> 00:01:10,560
+Videoyu küçük parçalara ayırıp
+içinden görseller seçip
+
+28
+00:01:10,880 --> 00:01:14,080
+videonun içeriğini,
+transkriptini çıkarıp
+
+29
+00:01:14,400 --> 00:01:16,080
+videoyu öyle anlamlandırıp
+
+30
+00:01:16,080 --> 00:01:19,600
+sizin yapmak istediğiniz işi ona göre
+yaptığı senaryolar oluyordu.
+
+31
+00:01:19,840 --> 00:01:20,880
+Şu anda bu model
+
+32
+00:01:21,200 --> 00:01:24,960
+doğal olarak video ve ses içeriği
+alabiliyor ve çıkarabiliyor.
+
+33
+00:01:25,280 --> 00:01:27,360
+Burada bir örnek var yaptıkları,
+verdikleri.
+
+34
+00:01:27,520 --> 00:01:30,320
+İşte yapay zekâyla oluşturulmuş
+bir tenis rallisi videosu.
