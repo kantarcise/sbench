@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Builds scoreboard.html from results.csv + manifest.json.
+ * Builds scoreboard.html from results.csv + manifest.json and syncs the
+ * Markdown scoreboard table in README.md (between SCOREBOARD:START/END markers).
  * Strictly follows Sezai Burak Kantarcı's brand palette:
  *   - Pure #000000 black background (no gradients or tinted panels)
  *   - #FFD700 gold headlines & emphasis
@@ -263,6 +264,10 @@ const html = `<!DOCTYPE html>
       color: var(--text);
     }
 
+    .score-mid {
+      color: rgba(245, 245, 245, 0.72);
+    }
+
     .score-muted {
       color: var(--muted);
       font-size: 13px;
@@ -358,7 +363,7 @@ const html = `<!DOCTYPE html>
   <main class="page">
     <header>
       <div>
-        <div class="eyebrow">github.com/kantarcise/sbench &middot; v2.0.0-draft</div>
+        <div class="eyebrow">github.com/kantarcise/sbench &middot; v${manifest.benchmark_version}</div>
         <h1>sbench <em>gerçek işimizden AI testi</em></h1>
       </div>
       <div class="controls">
@@ -408,19 +413,39 @@ const html = `<!DOCTYPE html>
     let activeFilter = "all";
     let selectedModel = DATA.results[DATA.results.length - 1]?.model || "";
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function classifyScore(val) {
       const s = (val || "").trim();
+      const upper = s.toUpperCase();
       if (!s) return { cls: "score-muted", text: "—" };
-      if (s.startsWith("20/20") || s.startsWith("GEÇTİ")) return { cls: "score-perfect", text: s };
-      if (s.startsWith("16/20")) return { cls: "score-good", text: s };
-      if (s.startsWith("0/20") || s === "KALDI") return { cls: "score-fail", text: s };
-      if (s.includes("pending")) return { cls: "score-pending", text: s.replace("pending", "canlı test") };
+      if (s.startsWith("20/20") || s.startsWith("GEÇTİ") || upper.startsWith("PASS")) {
+        return { cls: "score-perfect", text: s };
+      }
+      if (s.startsWith("16/20") || s.startsWith("12/20")) {
+        return { cls: "score-good", text: s };
+      }
+      if (s.startsWith("8/20") || s.startsWith("4/20")) {
+        return { cls: "score-mid", text: s };
+      }
+      if (s.startsWith("0/20") || s === "KALDI" || upper.startsWith("FAIL")) {
+        return { cls: "score-fail", text: s };
+      }
+      if (s.toLowerCase().includes("pending")) {
+        return { cls: "score-pending", text: s.replace(/pending/i, "canlı test") };
+      }
       return { cls: "score-muted", text: s };
     }
 
     function renderCell(val) {
       const { cls, text } = classifyScore(val);
-      return \`<td class="\${cls}">\${text}</td>\`;
+      return \`<td class="\${cls}">\${escapeHtml(text)}</td>\`;
     }
 
     function renderBoard() {
@@ -433,10 +458,10 @@ const html = `<!DOCTYPE html>
         const tagLabel = r.runtime_type === "local" ? "YEREL" : "BULUT";
         const meta = [r.model_version, r.harness].filter(Boolean).join(" · ");
         return \`
-          <tr data-model="\${r.model}">
+          <tr data-model="\${escapeHtml(r.model)}">
             <td class="model-cell">
-              <div class="model-name">\${r.model}</div>
-              <div class="model-meta"><span class="\${tagCls}">\${tagLabel}</span>\${meta}</div>
+              <div class="model-name">\${escapeHtml(r.model)}</div>
+              <div class="model-meta"><span class="\${tagCls}">\${tagLabel}</span>\${escapeHtml(meta)}</div>
             </td>
             \${renderCell(r.g1_score)}
             \${renderCell(r.g2_score)}
@@ -469,9 +494,9 @@ const html = `<!DOCTYPE html>
       const grid = document.getElementById("tasksGrid");
       grid.innerHTML = DATA.manifest.tasks.map((t) => \`
         <article class="task-item \${t.suite === "v2" ? "v2" : ""}">
-          <div class="task-id">\${t.id} &middot; \${t.suite.toUpperCase()} &middot; \${t.required_modality}</div>
-          <h2 class="task-title">\${t.title}</h2>
-          <p class="task-desc">Prompt: \${t.prompt_path} &middot; Grader: \${t.grader}</p>
+          <div class="task-id">\${escapeHtml(t.id)} &middot; \${escapeHtml(t.suite.toUpperCase())} &middot; \${escapeHtml(t.required_modality)}</div>
+          <h2 class="task-title">\${escapeHtml(t.title)}</h2>
+          <p class="task-desc">Prompt: \${escapeHtml(t.prompt_path)} &middot; Grader: \${escapeHtml(t.grader)}</p>
         </article>
       \`).join("");
     }
@@ -502,3 +527,49 @@ const html = `<!DOCTYPE html>
 
 fs.writeFileSync(path.join(rootDir, "scoreboard.html"), html, "utf8");
 console.log(`Built scoreboard.html with ${results.length} models and ${manifest.tasks.length} tasks.`);
+
+function escMd(val) {
+  return String(val ?? "")
+    .trim()
+    .replace(/\|/g, "\\|") || "—";
+}
+
+function formatRuntime(row) {
+  if (row.runtime_type !== "local") return "Cloud";
+  const hw = row.harness.match(/\(([^)]+)\)/)?.[1]?.replace(/\s*~.*$/, "").trim();
+  const base = hw ? `Local · ${hw}` : "Local";
+  return row.model_version ? `${base} (\`${row.model_version}\`)` : base;
+}
+
+function syncReadmeScoreboard(rows) {
+  const readmePath = path.join(rootDir, "README.md");
+  if (!fs.existsSync(readmePath)) return;
+  const startMarker = "<!-- SCOREBOARD:START -->";
+  const endMarker = "<!-- SCOREBOARD:END -->";
+  const readme = fs.readFileSync(readmePath, "utf8");
+  const startIdx = readme.indexOf(startMarker);
+  const endIdx = readme.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) return;
+
+  const lines = [
+    "| Model | Runtime | G1 · SRT | G2 · Video | G3 · Finance | G4 · SVG Gate | G5 · Slicer | **G6 · SuperAsteroids (v2)** |",
+    "|---|---|---|---|---|---|---|---|",
+    ...rows.map((r) =>
+      `| **${escMd(r.model)}** | ${escMd(formatRuntime(r))} | ${escMd(r.g1_score)} | ${escMd(r.g2_score)} | ${escMd(r.g3_score)} | ${escMd(r.g4_tech_gate)} | ${escMd(r.g5_score)} | ${escMd(r.g6_score)} |`
+    ),
+  ];
+
+  const updated =
+    readme.slice(0, startIdx + startMarker.length) +
+    "\n" +
+    lines.join("\n") +
+    "\n" +
+    readme.slice(endIdx);
+
+  if (updated !== readme) {
+    fs.writeFileSync(readmePath, updated, "utf8");
+    console.log(`Synced scoreboard table in README.md (${rows.length} models).`);
+  }
+}
+
+syncReadmeScoreboard(results);
